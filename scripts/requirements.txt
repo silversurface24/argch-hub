@@ -1,0 +1,19 @@
+# AGX9 GX11 - Python Dependencies
+# Core sync deps
+redis>=5.0,<6.0
+requests>=2.31,<3.0
+
+# Visualization (realtime_ndvi.py)
+matplotlib>=3.8,<4.0
+Pillow>=10.0,<11.0
+numpy>=1.26,<2.0
+
+# Satellite inference (hf_satellite.py)
+huggingface_hub>=0.20,<1.0
+transformers>=4.40,<5.0
+
+# Deep Learning (optional - loaded by dl-ndvi profile)
+scikit-learn>=1.3,<2.0
+
+# Scheduling (scheduler.py)
+schedule>=1.2,<2.0

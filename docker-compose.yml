@@ -1,0 +1,146 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save 60 1
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 320M
+
+  sync:
+    image: python:3.12-slim
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - agx9_data:/app/data
+      - pip_cache:/root/.cache/pip
+    environment:
+      AGX9_API_BASE: ${AGX9_API_BASE:-https://ndvi-map-worker.silversurfacebkk.workers.dev}
+      AGX9_DB_PATH: ${AGX9_DB_PATH:-/app/data/agx9.db}
+      AGX9_API_TIMEOUT: ${AGX9_API_TIMEOUT:-60}
+      AGX9_MAX_WORKERS: ${AGX9_MAX_WORKERS:-10}
+      AGX9_RETRY_ATTEMPTS: ${AGX9_RETRY_ATTEMPTS:-3}
+      AGX9_SYNC_INTERVAL: ${AGX9_SYNC_INTERVAL:-900}
+      AGX9_DL_INTERVAL: ${AGX9_DL_INTERVAL:-300}
+      AGX9_REDIS_URL: ${AGX9_REDIS_URL:-redis://redis:6379/0}
+      AGX9_LINE_TOKEN: ${AGX9_LINE_TOKEN:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: >
+      sh -c "pip install -r scripts/requirements.txt --quiet --no-cache-dir &&
+             python scripts/sync_api_to_sqlite.py &&
+             python scripts/scheduler.py"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import os,sys; db=os.environ.get('AGX9_DB_PATH','/app/data/agx9.db'); sys.exit(0 if os.path.exists(db) else 1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  dl-ndvi:
+    image: python:3.12-slim
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - agx9_data:/app/data
+      - pip_cache:/root/.cache/pip
+      - ./.hf_cache:/root/.cache/huggingface
+    environment:
+      AGX9_API_BASE: ${AGX9_API_BASE:-https://ndvi-map-worker.silversurfacebkk.workers.dev}
+      AGX9_DB_PATH: ${AGX9_DB_PATH:-/app/data/agx9.db}
+      AGX9_API_TIMEOUT: ${AGX9_API_TIMEOUT:-60}
+      AGX9_MAX_WORKERS: ${AGX9_MAX_WORKERS:-10}
+      AGX9_RETRY_ATTEMPTS: ${AGX9_RETRY_ATTEMPTS:-3}
+      AGX9_REDIS_URL: ${AGX9_REDIS_URL:-redis://redis:6379/0}
+    command: >
+      sh -c "pip install -r scripts/requirements.txt numpy scikit-learn --quiet --no-cache-dir &&
+             while true; do python scripts/ndvi_deep_learning.py; sleep 300; done"
+    depends_on:
+      sync:
+        condition: service_healthy
+    profiles: ["dl"]
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  superset:
+    image: apache/superset:4.1.1
+    restart: unless-stopped
+    depends_on:
+      sync:
+        condition: service_healthy
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Set SUPERSET_SECRET_KEY in .env}
+      SUPERSET_CONFIG_PATH: /app/superset/superset_config.py
+      AGX9_API_BASE: ${AGX9_API_BASE:-https://ndvi-map-worker.silversurfacebkk.workers.dev}
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:-admin}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?Set SUPERSET_ADMIN_PASSWORD in .env}
+      SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@agx9.local}
+    volumes:
+      - ./:/app
+      - agx9_data:/app/data
+      - superset_home:/app/superset_home
+    command: >
+      sh -c "
+        pip install --no-cache-dir requests &&
+        superset db upgrade &&
+        superset fab create-admin
+          --username $$SUPERSET_ADMIN_USERNAME
+          --firstname AGX9 --lastname Admin
+          --email $$SUPERSET_ADMIN_EMAIL
+          --password $$SUPERSET_ADMIN_PASSWORD || true &&
+        superset init &&
+        python scripts/bootstrap_dashboard.py &&
+        superset run -h 0.0.0.0 -p 8088 --with-threads
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./landing/dist:/usr/share/nginx/html:ro
+      - ./marketing:/usr/share/nginx/marketing:ro
+      - ./dashboard/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  agx9_data:
+  superset_home:
+  pip_cache:

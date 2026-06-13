@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGX9 GX11 - Forest NDVI Monitoring</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a192f; color: #e6f1ff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #172a45; }
+        h1 { color: #64ffda; font-size: 1.8rem; }
+        nav a { color: #8892b0; text-decoration: none; margin-left: 30px; transition: color 0.3s; }
+        nav a:first-child { color: #4da6ff; }
+        nav a:hover { color: #64ffda; }
+        .hero { text-align: center; padding: 80px 0; }
+        .hero h2 { font-size: 3rem; color: #ccd6f6; margin-bottom: 20px; }
+        .hero p { color: #8892b0; font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; }
+        .cta { display: inline-block; background: #64ffda; color: #0a192f; padding: 15px 40px; border-radius: 4px; text-decoration: none; font-weight: bold; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 60px 0; border-top: 1px solid #172a45; }
+        .stat-box { text-align: center; padding: 20px; background: #172a45; border-radius: 8px; }
+        .stat-value { font-size: 2.5rem; color: #64ffda; font-weight: bold; }
+        .stat-label { color: #8892b0; margin-top: 10px; }
+        .features { padding: 60px 0; }
+        .features h3 { color: #ccd6f6; margin-bottom: 30px; }
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .feature { background: #172a45; padding: 25px; border-radius: 8px; }
+        .feature h4 { color: #64ffda; margin-bottom: 10px; }
+        .feature p { color: #8892b0; }
+        footer { text-align: center; padding: 40px 0; border-top: 1px solid #172a45; color: #8892b0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AGX9 GX11</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/api/docs">API</a>
+                <a href="/docs">Docs</a>
+            </nav>
+        </header>
+        <section class="hero">
+            <h2>Forest NDVI Monitoring System</h2>
+            <p>Real-time vegetation health tracking with AI-powered predictions. Monitor plantation health, detect deforestation, and optimize forest management.</p>
+            <a href="/dashboard" class="cta">Launch Dashboard</a>
+        </section>
+        <section class="stats">
+            <div class="stat-box">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Plantations</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Sensors</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Trucks</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">4</div>
+                <div class="stat-label">Carbon Credits</div>
+            </div>
+        </section>
+        <section class="features">
+            <h3>System Features</h3>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>Real-time NDVI</h4>
+                    <p>Live vegetation health monitoring from Sentinel-2 satellite data via Cloudflare Workers.</p>
+                </div>
+                <div class="feature">
+                    <h4>AI Predictions</h4>
+                    <p>Deep learning model predicts NDVI for any location using sensor and plantation data.</p>
+                </div>
+                <div class="feature">
+                    <h4>Interactive Maps</h4>
+                    <p>deck.gl powered maps with trace marking and polygon drawing tools.</p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <p>AGX9 GX11 Geospatial Operations Dashboard</p>
+        </footer>
+    </div>
+</body>
+</html>

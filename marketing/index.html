@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AGX9 GX11 — Real-time satellite NDVI monitoring, carbon credit tracking, and precision fleet management for Southeast Asian plantations." />
+  <meta property="og:title" content="AGX9 GX11 | Forest Intelligence Platform" />
+  <meta property="og:description" content="Real-time satellite NDVI monitoring, carbon tracking, and fleet analytics for plantations across Southeast Asia." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>AGX9 GX11 | Forest Intelligence Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ──────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:    #ffffff;
+      --bg:       #f8fafc;
+      --border:   #e2e8f0;
+      --border-2: #cbd5e1;
+      --text:     #0f172a;
+      --sub:      #475569;
+      --muted:    #94a3b8;
+      --green:    #059669;
+      --green-dk: #047857;
+      --green-lt: #ecfdf5;
+      --green-bd: #a7f3d0;
+      --blue:     #2563eb;
+      --blue-lt:  #eff6ff;
+      --amber:    #d97706;
+      --amber-lt: #fffbeb;
+      --red:      #dc2626;
+      --red-lt:   #fef2f2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow:    0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+      --font:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      --radius:    10px;
+      --radius-lg: 16px;
+      /* 8px spacing grid */
+      --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px;
+      --sp-4: 32px; --sp-5: 40px; --sp-6: 48px;
+      --sp-8: 64px; --sp-10: 80px; --sp-12: 96px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ────────────────────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .label {
+      display: inline-block;
+      background: var(--green-lt);
+      color: var(--green);
+      border: 1px solid var(--green-bd);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.12;
+      color: var(--text);
+      margin: 12px 0 16px;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--sub);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .center { text-align: center; }
+    .center .section-sub { margin: 0 auto; }
+
+    /* ── Buttons ────────────────────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .btn-primary:hover { background: #047857; border-color: #047857; }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--text);
+      border-color: var(--border-2);
+    }
+    .btn-outline:hover { border-color: var(--text); background: var(--bg); }
+
+    .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 12px; }
+
+    /* ── Navigation ─────────────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: var(--green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .logo-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .logo-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--sub);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--sub);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* ── Hero ───────────────────────────────────────────────────────────────── */
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-eyebrow { margin-bottom: 20px; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 58px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.06;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
+    .hero-title .accent { color: var(--green); }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--sub);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .check-icon {
+      width: 16px; height: 16px;
+      background: var(--green-lt);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    /* ── Hero data card ─────────────────────────────────────────────────────── */
+    .data-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--green-lt);
+      border: 1px solid var(--green-bd);
+      color: var(--green);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse-green 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse-green {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .card-body { padding: 20px; }
+
+    .ndvi-rows { display: flex; flex-direction: column; gap: 14px; }
+    .ndvi-row { display: flex; align-items: center; gap: 12px; }
+    .ndvi-name { width: 72px; font-size: 12px; font-weight: 500; color: var(--sub); }
+    .ndvi-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .ndvi-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .ndvi-score { width: 42px; text-align: right; font-size: 12px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+    .ndvi-badge {
+      width: 60px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .kpi-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+    .kpi-label { font-size: 11px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 500; }
+
+    /* ── Trusted ────────────────────────────────────────────────────────────── */
+    .trusted { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .trusted-label { font-size: 12px; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; margin-bottom: 28px; }
+    .trusted-logos { display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .trusted-logo {
+      display: flex; align-items: center; gap: 8px;
+      color: var(--muted);
+      font-size: 13px; font-weight: 600;
+      transition: color 0.15s;
+    }
+    .trusted-logo:hover { color: var(--sub); }
+    .trusted-logo svg { opacity: 0.4; }
+
+    /* ── Stats ──────────────────────────────────────────────────────────────── */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .stat-cell {
+      background: var(--white);
+      padding: 36px 28px;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .stat-cell:hover { background: var(--bg); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-desc { font-size: 13px; color: var(--sub); }
+
+    /* ── Features ───────────────────────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-2);
+    }
+    .feature-card.wide {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .feat-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .feat-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); letter-spacing: -0.2px; }
+    .feat-desc { font-size: 14px; color: var(--sub); line-height: 1.7; flex: 1; }
+    .feat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .chip {
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* mini chart */
+    .mini-chart { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .mini-chart-label { font-size: 12px; font-weight: 600; color: var(--sub); margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .mini-chart-label span { color: var(--green); }
+    .bars { display: flex; align-items: flex-end; gap: 5px; height: 64px; }
+    .bar { flex: 1; border-radius: 3px 3px 0 0; transition: height 0.6s ease; min-height: 4px; }
+    .map-placeholder {
+      margin-top: 12px;
+      height: 80px;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border: 1px solid var(--green-bd);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-dot-light {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: 0.7;
+      animation: pulse-map 2s ease-in-out infinite;
+    }
+    @keyframes pulse-map {
+      0%,100% { box-shadow: 0 0 0 0 rgba(5,150,105,0.4); }
+      50%      { box-shadow: 0 0 0 8px rgba(5,150,105,0); }
+    }
+
+    /* ── How it works ───────────────────────────────────────────────────────── */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; position: relative; }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 19px; left: calc(16.67% + 20px); right: calc(16.67% + 20px);
+      height: 1px;
+      background: var(--border);
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border: 1.5px solid var(--border-2);
+      border-radius: 999px;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.2px; }
+    .step-desc { font-size: 13.5px; color: var(--sub); line-height: 1.7; max-width: 280px; }
+
+    /* ── Terminal ───────────────────────────────────────────────────────────── */
+    .api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .terminal {
+      background: #1e2433;
+      border: 1px solid #2d3748;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .term-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 12px 16px;
+      background: #2d3748;
+      border-bottom: 1px solid #374151;
+    }
+    .term-dot { width: 11px; height: 11px; border-radius: 50%; }
+    .term-title { margin-left: 8px; font-size: 12px; color: #9ca3af; font-family: monospace; }
+    .term-body { padding: 20px; font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace; font-size: 12.5px; line-height: 1.9; }
+    .tc  { color: #9ca3af; }
+    .tk  { color: #86efac; }
+    .tv  { color: #fde68a; }
+    .ts  { color: #67e8f9; }
+    .tn  { color: #fca5a5; }
+    .tu  { color: #c4b5fd; }
+    .tp  { color: #6ee7b7; }
+
+    /* ── CTA ────────────────────────────────────────────────────────────────── */
+    .cta-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 64px 48px;
+      text-align: center;
+    }
+    .cta-title { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 42px); font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; }
+    .cta-sub { font-size: 16px; color: var(--sub); margin-bottom: 36px; }
+    .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-note { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+    /* ── Footer ─────────────────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background: var(--bg);
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-left { display: flex; align-items: center; gap: 12px; }
+    .footer-copy { font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--sub); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* ── Divider ────────────────────────────────────────────────────────────── */
+    hr.section-rule { border: none; border-top: 1px solid var(--border); }
+
+    /* ── Reveal ─────────────────────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Responsive ─────────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .data-card { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      .feature-card.wide { grid-column: span 1; grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .api-grid { grid-template-columns: 1fr; }
+      .nav-links { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
+    .nav-toggle { display: none; width: 40px; height: 40px; border: 0; background: transparent; position: relative; cursor: pointer; }
+    .hamburger, .hamburger::before, .hamburger::after { display: none; width: 22px; height: 2px; background: var(--text); border-radius: 2px; position: absolute; left: 50%; transform: translateX(-50%); transition: transform 150ms ease, opacity 150ms ease; }
+    .hamburger { top: 50%; transform: translate(-50%, -50%); }
+    .hamburger::before { content: ""; top: -7px; }
+    .hamburger::after { content: ""; top: 7px; }
+    @media (max-width: 900px) {
+      .nav-toggle { display: block; }
+      .nav-links { position: absolute; top: 60px; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); flex-direction: column; gap: 0; padding: 12px 20px; transform: translateY(-110%); opacity: 0; transition: transform 180ms ease, opacity 180ms ease; pointer-events: none; }
+      .nav-links.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .nav-links li { width: 100%; padding: 10px 0; }
+      .nav-links a { display: block; width: 100%; }
+    }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 20px; }
+      .section { padding: 64px 0; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .hero-actions { flex-direction: column; }
+      .cta-box { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────────────────────────── -->
+<nav>
+   <div class="container">
+     <div class="nav-inner">
+       <a href="#" class="nav-logo">
+         <div class="logo-mark">A9</div>
+         <span class="logo-text">AGX9</span>
+         <span class="logo-badge">GX11</span>
+       </a>
+       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+         <span class="hamburger"></span>
+       </button>
+       <ul class="nav-links" id="nav-menu">
+         <li><a href="#features">Features</a></li>
+         <li><a href="#how-it-works">How it works</a></li>
+         <li><a href="#api">API</a></li>
+         <li><a href="#contact">Contact</a></li>
+       </ul>
+       <div class="nav-actions">
+         <a href="/app/" class="btn btn-outline">Sign in</a>
+         <a href="#contact" class="btn btn-primary">Request access</a>
+       </div>
+     </div>
+   </div>
+ </nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="label">🛰️ Live Satellite Data</span>
+        </div>
+        <h1 class="hero-title">
+          Forest Intelligence<br />
+          at <span class="accent">Satellite Speed</span>
+        </h1>
+        <p class="hero-desc">
+          Real-time NDVI monitoring, carbon credit tracking, and precision fleet analytics
+          for plantation operations across Southeast Asia — synced every 15 minutes.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">Request access →</a>
+          <a href="#features" class="btn btn-outline btn-lg">See features</a>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="check-icon">✓</div>
+            No setup required
+          </div>
+          <div class="hero-meta-item">
+            <div class="check-icon">✓</div>
+            15-min sync interval
+          </div>
+          <div class="hero-meta-item">
+            <div class="check-icon">✓</div>
+            Built on Cloudflare
+          </div>
+        </div>
+      </div>
+
+      <!-- Live data widget -->
+      <div class="data-card">
+        <div class="card-header">
+          <span class="card-title">📊 NDVI Live Feed</span>
+          <span class="live-pill"><span class="live-dot"></span> Live</span>
+        </div>
+        <div class="card-body">
+          <div class="ndvi-rows" id="ndvi-rows">
+            <div class="ndvi-row">
+              <span class="ndvi-name">PAD-001</span>
+              <div class="ndvi-bar-track"><div class="ndvi-bar-fill" id="b1" style="width:0%;background:#059669"></div></div>
+              <span class="ndvi-score" id="v1">—</span>
+              <span class="ndvi-badge" id="s1" style="background:#ecfdf5;color:#059669">—</span>
+            </div>
+            <div class="ndvi-row">
+              <span class="ndvi-name">PAD-002</span>
+              <div class="ndvi-bar-track"><div class="ndvi-bar-fill" id="b2" style="width:0%;background:#059669"></div></div>
+              <span class="ndvi-score" id="v2">—</span>
+              <span class="ndvi-badge" id="s2" style="background:#ecfdf5;color:#059669">—</span>
+            </div>
+            <div class="ndvi-row">
+              <span class="ndvi-name">PAD-003</span>
+              <div class="ndvi-bar-track"><div class="ndvi-bar-fill" id="b3" style="width:0%;background:#d97706"></div></div>
+              <span class="ndvi-score" id="v3">—</span>
+              <span class="ndvi-badge" id="s3" style="background:#fffbeb;color:#d97706">—</span>
+            </div>
+            <div class="ndvi-row">
+              <span class="ndvi-name">PAD-004</span>
+              <div class="ndvi-bar-track"><div class="ndvi-bar-fill" id="b4" style="width:0%;background:#059669"></div></div>
+              <span class="ndvi-score" id="v4">—</span>
+              <span class="ndvi-badge" id="s4" style="background:#ecfdf5;color:#059669">—</span>
+            </div>
+          </div>
+          <div class="card-divider"></div>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpi-p">4</div>
+              <div class="kpi-label">Plantations</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpi-s">4</div>
+              <div class="kpi-label">Sensors</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val" id="kpi-t">3</div>
+              <div class="kpi-label">Trucks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trusted ───────────────────────────────────────────────────────────────── -->
+<section class="trusted">
+  <div class="container">
+    <p class="trusted-label">Trusted by plantation operators</p>
+    <div class="trusted-logos">
+      <span class="trusted-logo">🌿 GreenWood PLC</span>
+      <span class="trusted-logo">🌲 TreeLine Corp</span>
+      <span class="trusted-logo">🚛 EcoLogistics</span>
+      <span class="trusted-logo">🌾 AgriNet Asia</span>
+      <span class="trusted-logo">💚 CarbonFirst</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats ─────────────────────────────────────────────────────────────────── -->
+<section class="section-sm reveal">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-num" style="color:var(--green)" data-count="99.8" data-dec="1">0</div>
+        <div class="stat-desc">API uptime %</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" style="color:var(--green)" data-count="15">0</div>
+        <div class="stat-desc">Sync interval (min)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" style="color:var(--green)" data-count="3.8" data-dec="1">0</div>
+        <div class="stat-desc">NDVI fetch speedup ×</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num" style="color:var(--green)" data-count="4">0</div>
+        <div class="stat-desc">Active data tables</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ──────────────────────────────────────────────────────────────── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">Platform</span>
+      <h2 class="section-heading">Everything your plantation needs</h2>
+      <p class="section-sub">From satellite imagery to carbon markets — all synced, indexed, and ready to query.</p>
+    </div>
+    <div class="features-grid reveal">
+
+      <!-- NDVI - wide -->
+      <div class="feature-card wide">
+        <div>
+          <div class="feat-icon" style="background:#f0fdf4">🛰️</div>
+          <h3 class="feat-title">Real-Time NDVI Monitoring</h3>
+          <p class="feat-desc">Satellite-derived Normalized Difference Vegetation Index synced every 15 minutes. Parallel fetching with ThreadPoolExecutor delivers 3.8× speedup with automatic retry and exponential backoff.</p>
+          <div class="feat-tags">
+            <span class="chip">ThreadPoolExecutor</span>
+            <span class="chip">UPSERT on conflict</span>
+            <span class="chip">WAL mode</span>
+            <span class="chip">Retry + backoff</span>
+            <span class="chip">Redis cache</span>
+          </div>
+        </div>
+        <div>
+          <div class="mini-chart">
+            <div class="mini-chart-label">Plantation Health Index <span>● Live</span></div>
+            <div class="bars" id="mini-bars">
+              <div class="bar" style="height:70%;background:#059669"></div>
+              <div class="bar" style="height:85%;background:#059669"></div>
+              <div class="bar" style="height:48%;background:#d97706"></div>
+              <div class="bar" style="height:92%;background:#059669"></div>
+              <div class="bar" style="height:60%;background:#2563eb"></div>
+              <div class="bar" style="height:75%;background:#059669"></div>
+              <div class="bar" style="height:35%;background:#dc2626"></div>
+              <div class="bar" style="height:88%;background:#059669"></div>
+            </div>
+          </div>
+          <div class="map-placeholder" style="margin-top:12px">
+            <div class="map-dot-light" style="top:30%;left:22%"></div>
+            <div class="map-dot-light" style="top:55%;left:55%;animation-delay:0.7s"></div>
+            <div class="map-dot-light" style="top:25%;left:70%;animation-delay:1.4s"></div>
+            <div class="map-dot-light" style="top:65%;left:38%;animation-delay:2s"></div>
+            <span style="position:relative;z-index:1">🗺️ 4 plantation sites — Thailand</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carbon -->
+      <div class="feature-card">
+        <div class="feat-icon" style="background:#f0fdf4">🌱</div>
+        <h3 class="feat-title">Carbon Credit Portfolio</h3>
+        <p class="feat-desc">Track verified carbon credits, certificate IDs, project valuations, and status across your entire portfolio with live Superset analytics.</p>
+        <div class="feat-tags">
+          <span class="chip">/api/carbon-credits</span>
+          <span class="chip">Verification status</span>
+          <span class="chip">Portfolio value</span>
+        </div>
+      </div>
+
+      <!-- Fleet -->
+      <div class="feature-card">
+        <div class="feat-icon" style="background:#eff6ff">🚛</div>
+        <h3 class="feat-title">Fleet &amp; Route Tracking</h3>
+        <p class="feat-desc">Real-time truck telemetry — fuel level, speed, heading, driver, and stop-by-stop route lineage. Every update reflected in under 100ms.</p>
+        <div class="feat-tags">
+          <span class="chip">/api/trucks</span>
+          <span class="chip">Route stops</span>
+          <span class="chip">&lt;100ms latency</span>
+        </div>
+      </div>
+
+      <!-- Sensors -->
+      <div class="feature-card">
+        <div class="feat-icon" style="background:#faf5ff">📡</div>
+        <h3 class="feat-title">IoT Sensor Network</h3>
+        <p class="feat-desc">Multi-sensor fusion: soil moisture, temperature, humidity, pH, NPK nutrients, and battery status — all indexed and queryable.</p>
+        <div class="feat-tags">
+          <span class="chip">/api/sensors</span>
+          <span class="chip">Battery alerts</span>
+          <span class="chip">Redis geospatial</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule" />
+
+<!-- ── How it works ──────────────────────────────────────────────────────────── -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="center reveal">
+      <span class="label">Architecture</span>
+      <h2 class="section-heading">From satellite to dashboard in minutes</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Cloudflare Worker API</h3>
+        <p class="step-desc">All data served from the edge — NDVI, sensor, truck, and carbon endpoints with KV caching and global routing at sub-millisecond latency.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Parallel Sync Engine</h3>
+        <p class="step-desc">Python scheduler fetches endpoints in parallel with ThreadPoolExecutor, writing UPSERT patterns to SQLite via WAL mode on a 15-min cycle.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Superset Dashboard</h3>
+        <p class="step-desc">Apache Superset 4.1.1 auto-bootstrapped with 4 tabs, cross-filters, drill-downs, and native export. Ready in under 60 seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule" />
+
+<!-- ── API ───────────────────────────────────────────────────────────────────── -->
+<section class="section" id="api">
+  <div class="container">
+    <div class="api-grid">
+      <div class="reveal">
+        <span class="label">Developer-first</span>
+        <h2 class="section-heading" style="max-width:360px">Clean REST API, zero friction</h2>
+        <p class="section-sub" style="max-width:400px">All endpoints return clean JSON, cached at the edge, with CORS headers ready for browser clients.</p>
+        <ul style="margin-top:24px;display:flex;flex-direction:column;gap:12px;list-style:none">
+          <li class="hero-meta-item"><div class="check-icon">✓</div> REST JSON — every endpoint</li>
+          <li class="hero-meta-item"><div class="check-icon">✓</div> 300s KV cache on Cloudflare edge</li>
+          <li class="hero-meta-item"><div class="check-icon">✓</div> CORS + rate limiting via nginx</li>
+          <li class="hero-meta-item"><div class="check-icon">✓</div> D1 database + SQLite offline backup</li>
+          <li class="hero-meta-item"><div class="check-icon">✓</div> /health endpoint for uptime monitoring</li>
+        </ul>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar">
+          <div class="term-dot" style="background:#ef4444"></div>
+          <div class="term-dot" style="background:#f59e0b"></div>
+          <div class="term-dot" style="background:#10b981"></div>
+          <span class="term-title">agx9-api — live</span>
+        </div>
+        <div class="term-body">
+<div><span class="tc"># Plantation NDVI endpoint</span></div>
+<div><span class="tp">$</span> curl <span class="tu">agx9-webapp.sv9.workers.dev</span><span class="ts">/api/plantations</span></div>
+<div>&nbsp;</div>
+<div>[{</div>
+<div>&nbsp; <span class="tk">"id"</span>: <span class="tn">1</span>,</div>
+<div>&nbsp; <span class="tk">"name"</span>: <span class="tv">"PAD Plantation North"</span>,</div>
+<div>&nbsp; <span class="tk">"ndvi"</span>: <span class="tn">0.782</span>,</div>
+<div>&nbsp; <span class="tk">"ndvi_health"</span>: <span class="tv">"excellent"</span>,</div>
+<div>&nbsp; <span class="tk">"lat"</span>: <span class="tn">18.7883</span>,</div>
+<div>&nbsp; <span class="tk">"lon"</span>: <span class="tn">98.9853</span>,</div>
+<div>&nbsp; <span class="tk">"crop_type"</span>: <span class="tv">"eucalyptus"</span>,</div>
+<div>&nbsp; <span class="tk">"area_ha"</span>: <span class="tn">245.5</span></div>
+<div>}]</div>
+<div>&nbsp;</div>
+<div><span class="tc">✓ X-Cache: HIT · response &lt;2ms</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────────────────────── -->
+<section class="section" id="contact">
+  <div class="container reveal">
+    <div class="cta-box">
+      <span class="label" style="margin-bottom:20px;display:inline-block">Get started</span>
+      <h2 class="cta-title">Ready to monitor your<br />plantation from space?</h2>
+      <p class="cta-sub">Join operators across Thailand using AGX9 GX11 to protect forests and maximise yields.</p>
+      <div class="cta-btns">
+        <a href="mailto:admin@agx9.local?subject=AGX9 Access Request" class="btn btn-primary btn-lg">📬 Request access</a>
+        <a href="/app/" class="btn btn-outline btn-lg">Sign in →</a>
+      </div>
+      <p class="cta-note">🔒 Authorised operators only &nbsp;·&nbsp; Deployed on Cloudflare Workers &nbsp;·&nbsp; Data stays in your region</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="logo-mark">A9</div>
+        <span class="footer-copy">© 2026 AGX9 GX11 · Forest Intelligence Platform</span>
+      </div>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#api">API</a>
+        <a href="https://agx9-ndvi-v2.sv9.workers.dev" target="_blank" rel="noopener">NDVI Worker</a>
+        <a href="/app/">Dashboard</a>
+        <a href="mailto:admin@agx9.local">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── JS ────────────────────────────────────────────────────────────────────── -->
+<script>
+  // NDVI health label
+  function healthLabel(ndvi) {
+    if (ndvi >= 0.85) return ['Optimal',  '#ecfdf5', '#059669'];
+    if (ndvi >= 0.70) return ['Healthy',  '#ecfdf5', '#059669'];
+    if (ndvi >= 0.50) return ['Moderate', '#fffbeb', '#d97706'];
+    if (ndvi >= 0.30) return ['Stressed', '#fff7ed', '#ea580c'];
+    return ['Poor', '#fef2f2', '#dc2626'];
+  }
+
+  // Populate NDVI bars
+  const mockData = [0.782, 0.651, 0.447, 0.891];
+  function renderBars(data) {
+    data.forEach((ndvi, i) => {
+      const n = i + 1;
+      const bar = document.getElementById('b' + n);
+      const val = document.getElementById('v' + n);
+      const badge = document.getElementById('s' + n);
+      const [label, bg, color] = healthLabel(ndvi);
+      if (!bar) return;
+      bar.style.width = (ndvi * 100) + '%';
+      bar.style.background = color;
+      val.textContent = ndvi.toFixed(3);
+      badge.textContent = label;
+      badge.style.background = bg;
+      badge.style.color = color;
+    });
+  }
+  setTimeout(() => renderBars(mockData), 350);
+
+  // Animated mini chart bars
+  function jiggleBars() {
+    document.querySelectorAll('#mini-bars .bar').forEach(bar => {
+      bar.style.transition = 'height 0.7s ease';
+      bar.style.height = (Math.random() * 65 + 20) + '%';
+    });
+  }
+  setInterval(jiggleBars, 2800);
+
+  // Counter animation
+  function animateCount(el, target, dec) {
+    const dur = 1800, start = performance.now();
+    const update = now => {
+      const p = Math.min((now - start) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec || 0);
+      if (p < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        animateCount(el, parseFloat(el.dataset.count), parseInt(el.dataset.dec || '0'));
+      });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Live data (attempt)
+  fetch('https://agx9-webapp.sv9.workers.dev/api/plantations')
+    .then(r => r.json())
+    .then(data => {
+      if (!Array.isArray(data) || !data.length) return;
+      const vals = data.slice(0, 4).map(p => Number(p.ndvi) || 0).filter(n => n > 0);
+      if (vals.length) renderBars(vals);
+      document.getElementById('kpi-p').textContent = data.length;
+    })
+    .catch(() => {});
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('nav')) menu.classList.remove('is-open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') menu.classList.remove('is-open');
+    });
+  }
+</script>
+</body>
+</html>

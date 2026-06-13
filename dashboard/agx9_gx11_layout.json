@@ -1,0 +1,107 @@
+{
+  "title": "AGX9 GX11 — Geospatial Operations",
+  "slug": "agx9-gx11-operations",
+  "source_api": "https://ndvi-map-worker.silversurfacebkk.workers.dev",
+  "apple_design": {
+    "font_family": "-apple-system, BlinkMacSystemFont, SF Pro Display, Helvetica Neue",
+    "primary_color": "#007AFF",
+    "bg": "#F2F2F7",
+    "card_bg": "#FFFFFF",
+    "corner_radius": 16,
+    "spacing": 20,
+    "shadow": "0 4px 24px rgba(0,0,0,0.08)"
+  },
+  "biologist_panel": {
+    "enabled": true,
+    "title": "Biologist Companion",
+    "subtitle": "Live field biology from NDVI + sensor context",
+    "widgets": ["biologist_field_notes", "biologist_map_explainer"]
+  },
+  "tabs": [
+    {
+      "id": "logistics",
+      "label": "Logistics",
+      "icon": "truck",
+      "rows": [
+        {
+          "charts": [
+            {"key": "logistics_fuel", "title": "Fleet Fuel Levels", "viz": "dist_bar", "dataset": "trucks", "apple_style": true},
+            {"key": "logistics_map", "title": "Active Routes", "viz": "deck_scatter", "dataset": "trucks", "apple_style": true}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "logistics_fleet", "title": "Fleet Status", "viz": "table", "dataset": "trucks", "apple_style": true},
+            {"key": "logistics_stops", "title": "Route Stops", "viz": "table", "dataset": "truck_stops", "apple_style": true}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plantations",
+      "label": "Plantations",
+      "icon": "leaf",
+      "rows": [
+        {
+          "charts": [
+            {"key": "ndvi_bar", "title": "NDVI Overview", "viz": "dist_bar", "dataset": "plantations", "apple_style": true},
+            {"key": "ndvi_health", "title": "Health Mix", "viz": "pie", "dataset": "plantations", "apple_style": true}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "plantation_map", "title": "Plantation Map", "viz": "deck_scatter", "dataset": "plantations", "apple_style": true},
+            {"key": "biologist_map_explainer", "title": "Biologist Map Explain", "viz": "biologist_map_explainer", "dataset": "plantations", "apple_style": true}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "biologist_field_notes", "title": "Field Notes", "viz": "markdown", "dataset": "biologist_notes", "apple_style": true, "width": 12}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "plantation_table", "title": "Registry", "viz": "table", "dataset": "plantations", "apple_style": true, "width": 12}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "label": "Sensors",
+      "icon": "antenna_radiowaves_left_right",
+      "rows": [
+        {
+          "charts": [
+            {"key": "sensor_battery", "title": "Battery Levels", "viz": "dist_bar", "dataset": "sensors", "apple_style": true},
+            {"key": "sensor_map", "title": "Sensor Network", "viz": "deck_scatter", "dataset": "sensors", "apple_style": true}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "sensor_table", "title": "IoT Readings", "viz": "table", "dataset": "sensors", "apple_style": true, "width": 12}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carbon",
+      "label": "Carbon",
+      "icon": "leaf_arrow_circlepath",
+      "rows": [
+        {
+          "charts": [
+            {"key": "carbon_credits", "title": "Credits by Project", "viz": "dist_bar", "dataset": "carbon_credits", "apple_style": true},
+            {"key": "carbon_status", "title": "Status", "viz": "pie", "dataset": "carbon_credits", "apple_style": true}
+          ]
+        },
+        {
+          "charts": [
+            {"key": "carbon_value", "title": "Portfolio Value", "viz": "big_number_total", "dataset": "carbon_credits", "apple_style": true},
+            {"key": "carbon_table", "title": "Registry", "viz": "table", "dataset": "carbon_credits", "apple_style": true}
+          ]
+        }
+      ]
+    }
+  ]
+}

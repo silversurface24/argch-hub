@@ -1,0 +1,25 @@
+name = "agx9-ndvi-v2"
+main = "index.js"
+account_id = "2a0d556d1c335836902aaec79146ea78"
+compatibility_date = "2026-06-11"
+
+[vars]
+API_BASE = "https://ndvi-map-worker.silversurfacebkk.workers.dev"
+CACHE_TTL = 300
+# SENTRY_DSN = "your-sentry-dsn-here"
+# SENTRY_ENVIRONMENT = "production"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = "agx9-cache"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agx9-unified-db"
+database_id = "daed3941-7f9d-4fda-94dc-38efd4b42a94"
+
+# Custom Domain Configuration
+# Uncomment and configure your custom domain below
+# [[routes]]
+# pattern = "agx9.yourdomain.com"
+# custom_domain = true

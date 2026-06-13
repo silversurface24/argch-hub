@@ -1,0 +1,63 @@
+# AGX9 Superset Dashboard
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Database & runtime data
+data/*.db
+data/*.db-*
+data/*.db-shm
+data/*.db-wal
+superset_home/
+/tmp/*.log
+
+# Secrets — never commit
+.env
+
+# Wrangler cache (contains account PII)
+.wrangler/
+
+# Frontend build output
+landing/dist/
+landing/node_modules/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# HuggingFace cache
+.hf_cache/
+
+# ML model binaries
+scripts/models/*.h5
+scripts/models/*.npy
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# SQLite databases (any level)
+*.db
+*.db-*
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+.env
+
+# Shell
+shell.nix
+
+# Screenshots
+*.png
+*.jpg
+*.jpeg
